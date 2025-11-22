@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpinWheel Pro - Roda Keberuntungan Digital</title>
+    <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">🎡</span>
+                <span class="logo-text">SpinWheel Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#how-it-works">Cara Kerja</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="index.html" class="btn-nav-cta">Mulai Sekarang</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Roda Keberuntungan
+                    <span class="gradient-text">Digital Terbaik</span>
+                </h1>
+                <p class="hero-description">
+                    Buat keputusan lebih seru dengan SpinWheel Pro. Tool interaktif untuk undian, 
+                    games, team building, dan berbagai acara Anda. 100% gratis, tanpa iklan.
+                </p>
+                <div class="hero-buttons">
+                    <a href="index.html" class="btn btn-primary">
+                        <span>Coba Sekarang</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 3L14 10L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary">Pelajari Lebih Lanjut</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Pengguna Aktif</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Putaran per Hari</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Gratis Selamanya</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="wheel-preview">
+                    <div class="wheel-glow"></div>
+                    <canvas id="previewCanvas" width="400" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Fitur Unggulan</h2>
+                <p class="section-description">
+                    Dilengkapi dengan berbagai fitur canggih untuk pengalaman terbaik
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Kustomisasi Penuh</h3>
+                    <p>Atur item, warna, dan durasi spin sesuai kebutuhan. Preset siap pakai tersedia.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Performa Tinggi</h3>
+                    <p>Animasi halus 60fps dengan teknologi Canvas HTML5. Responsif di semua perangkat.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Riwayat Hasil</h3>
+                    <p>Lacak semua hasil putaran dengan history log yang lengkap dan mudah diakses.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔊</div>
+                    <h3>Efek Suara</h3>
+                    <p>Sound effect realistis membuat pengalaman lebih immersive dan menyenangkan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Mode Eliminasi</h3>
+                    <p>Hapus otomatis item yang sudah terpilih untuk undian bertahap atau turnamen.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Auto Save</h3>
+                    <p>Preferensi dan pengaturan tersimpan otomatis di browser Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Cara Kerja</h2>
+                <p class="section-description">
+                    Mudah digunakan dalam 3 langkah sederhana
+                </p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Masukkan Item</h3>
+                        <p>Ketik daftar item atau pilih preset yang tersedia (angka, tim, ya/tidak).</p>
+                    </div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Atur Preferensi</h3>
+                        <p>Sesuaikan durasi spin, aktifkan suara, dan opsi lainnya sesuai keinginan.</p>
+                    </div>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Tekan Spin!</h3>
+                        <p>Klik tombol Spin dan lihat roda berputar dengan animasi realistis hingga berhenti.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Apa Kata Mereka</h2>
+                <p class="section-description">
+                    Ribuan pengguna telah merasakan manfaatnya
+                </p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Sempurna untuk acara team building kantor! UI-nya modern dan mudah digunakan. 
+                        Fitur eliminasi sangat membantu untuk undian doorprize."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <div class="author-name">Andi Wijaya</div>
+                            <div class="author-role">Event Organizer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Saya pakai ini untuk mengundi siswa di kelas. Anak-anak jadi lebih antusias! 
+                        Preset angka 1-10 sangat praktis."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <div class="author-name">Siti Nurhaliza</div>
+                            <div class="author-role">Guru SD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Tool terbaik untuk live streaming! Viewers suka banget pas giveaway. 
+                        Animasinya smooth dan tidak lag."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">B</div>
+                        <div>
+                            <div class="author-name">Budi Santoso</div>
+                            <div class="author-role">Content Creator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2 class="cta-title">Siap Mencoba?</h2>
+            <p class="cta-description">
+                Mulai gunakan SpinWheel Pro sekarang. Gratis, tanpa registrasi, tanpa iklan.
+            </p>
+            <a href="index.html" class="btn btn-primary btn-large">
+                <span>Mulai Sekarang</span>
+                <svg width="24" height="24" viewBox="0 0 20 20" fill="none">
+                    <path d="M7 3L14 10L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-icon">🎡</span>
+                <span class="logo-text">SpinWheel Pro</span>
+            </div>
+            <p class="footer-text">
+                © 2025 SpinWheel Pro. Dibuat dengan ❤️ untuk membuat keputusan lebih seru.
+            </p>
+            <div class="footer-links">
+                <a href="#features">Fitur</a>
+                <a href="#how-it-works">Cara Kerja</a>
+                <a href="index.html">Spin Wheel</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
+</body>
+</html>

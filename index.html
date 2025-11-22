@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Spin Wheel Demo</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<nav class="top-nav">
+		<div class="nav-content">
+			<a href="landing.html" class="back-button">
+				<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+					<path d="M13 3L6 10L13 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				</svg>
+				<span>Beranda</span>
+			</a>
+			<div class="nav-brand">
+				<span class="logo-icon">🎡</span>
+				<span class="logo-text">SpinWheel Pro</span>
+			</div>
+		</div>
+	</nav>
+
+	<div class="app-container">
+		<header class="app-header">
+			<h1 class="main-title">Spin Wheel</h1>
+			<p class="subtitle">Masukkan item, atur preferensi, dan tekan <strong>Spin</strong> untuk mengundi hasil acak</p>
+		</header>
+
+		<main class="layout">
+			<section class="wheel-section">
+				<canvas id="particlesCanvas" class="particles-canvas"></canvas>
+				<div class="wheel-wrapper">
+					<!-- Pointer statis di atas roda -->
+					<div class="pointer"></div>
+					<div class="pointer-light"></div>
+
+					<!-- Canvas roda -->
+					<canvas id="wheelCanvas" width="500" height="500">
+						Browser Anda tidak mendukung elemen &lt;canvas&gt;.
+					</canvas>
+					
+					<!-- Orbit rings -->
+					<div class="orbit-ring orbit-ring-1"></div>
+					<div class="orbit-ring orbit-ring-2"></div>
+					<div class="orbit-ring orbit-ring-3"></div>
+				</div>
+				<canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+				<div class="stats-bar">
+					<div class="stat-badge">
+						<span class="stat-label">Total Spins</span>
+						<span class="stat-value" id="spinCounter">0</span>
+					</div>
+					<div class="stat-badge">
+						<span class="stat-label">Items</span>
+						<span class="stat-value" id="itemCounter">6</span>
+					</div>
+				</div>
+
+				<div class="controls">
+					<button id="spinButton" class="btn-spin">
+						<div class="btn-spin-inner">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="spin-icon">
+								<path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+								<path d="M12 3L8 7L12 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+							<span class="btn-spin-text">PUTAR RODA</span>
+						</div>
+						<div class="btn-spin-glow"></div>
+					</button>
+				</div>
+				
+				<div id="resultDisplay" class="result-display">
+					<div class="result-icon">🎉</div>
+					<div id="resultMessage" class="result-message" aria-live="polite"></div>
+				</div>
+			</section>
+
+			<section class="editor-section">
+				<div class="section-header-inline">
+					<h2>⚙️ Konfigurasi Item</h2>
+				</div>
+				<p class="hint">Kelola item roda Anda (minimal 2, maksimal 50 item)</p>
+				
+				<div class="table-wrapper">
+					<table class="items-table" id="itemsTable">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>Nama Item</th>
+								<th>Aksi</th>
+							</tr>
+						</thead>
+						<tbody id="itemsTableBody">
+							<!-- Items will be populated here -->
+						</tbody>
+					</table>
+				</div>
+				
+				<div class="add-item-form">
+					<input type="text" id="newItemInput" placeholder="Tambah item baru..." maxlength="50" />
+					<button id="addItemButton" class="btn-add">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+							<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+						</svg>
+						Tambah
+					</button>
+				</div>
+
+				<div class="quick-actions">
+					<button id="clearAllButton" class="btn-clear-all">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+							<path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						Hapus Semua
+					</button>
+				</div>
+
+				<div class="options-panel">
+					<h3>🔧 Opsi Lanjutan</h3>
+					<label class="option-item">
+						<input type="checkbox" id="removeOnSelect" /> Hapus item terpilih dari roda
+					</label>
+					<label class="option-item">
+						<input type="checkbox" id="shuffleOnApply" /> Acak urutan item saat Terapkan
+					</label>
+					<label class="option-item">
+						<input type="checkbox" id="soundEnabled" checked /> Bunyi efek saat berputar
+					</label>
+					<label class="option-item">
+						<span>Durasi spin</span>
+						<select id="durationSelect">
+							<option value="short">Cepat (3 dtk)</option>
+							<option value="normal" selected>Normal (4–6 dtk)</option>
+							<option value="long">Lama (6–8 dtk)</option>
+						</select>
+					</label>
+				</div>
+
+				<div class="presets-panel">
+					<h3>⚡ Preset Cepat</h3>
+					<div class="preset-buttons">
+						<button type="button" data-preset="yesno">Ya / Tidak</button>
+						<button type="button" data-preset="numbers">Angka 1–10</button>
+						<button type="button" data-preset="teams">Nama Tim</button>
+					</div>
+				</div>
+			</section>
+
+			<aside class="history-section">
+				<div class="section-header-inline">
+					<h2>📜 Riwayat Hasil</h2>
+				</div>
+				<ul id="historyList" class="history-list"></ul>
+				<div class="history-actions">
+					<button type="button" id="clearHistoryButton" class="btn-clear">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+							<path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						Bersihkan
+					</button>
+				</div>
+			</aside>
+		</main>
+
+		<!-- Dialog hasil sederhana (fallback hanya div biasa) -->
+		<div id="resultPopup" class="result-popup" role="dialog" aria-modal="false" aria-hidden="true">
+			<div class="result-popup-content">
+				<span id="resultPopupText"></span>
+				<button id="resultPopupClose" class="result-popup-close" aria-label="Tutup">×</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="sscript.js"></script>
+</body>
+</html>
+
